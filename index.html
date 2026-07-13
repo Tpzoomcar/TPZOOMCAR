@@ -91,7 +91,7 @@
         .fade-in { animation: fadeIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Atheros Flex Gallery Style & Key Animations - Made brighter and product-first */
+        /* Atheros Flex Gallery Style */
         .ath-gallery-container {
             display: flex;
             gap: 16px;
@@ -108,7 +108,7 @@
             overflow: hidden;
             cursor: pointer;
             transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s ease, height 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            background-color: #fafafc; /* Light Pearl background instead of Dark Ink */
+            background-color: #fafafc;
             border: 1px solid #e0e0e0;
         }
 
@@ -122,7 +122,7 @@
             height: 100%;
             object-fit: cover;
             transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            opacity: 0.95; /* Increased opacity to show vivid product details */
+            opacity: 0.95;
         }
 
         .ath-gallery-item.active img {
@@ -133,7 +133,6 @@
             transform: scale(1.02);
         }
 
-        /* Fully updated gallery content layout */
         .ath-gallery-content {
             position: absolute;
             bottom: 0;
@@ -183,7 +182,65 @@
             animation: fadeIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
-        /* Responsive portrait layout override on phones - vertical elegant stack with expand and shrink and 4:5 Aspect */
+        /* Range input premium progress fill styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+            background: #e0e0e0;
+            --range-progress: 20%;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #0066cc 0%, #0066cc var(--range-progress), #e5e7eb var(--range-progress), #e5e7eb 100%);
+            border-radius: 9999px;
+        }
+
+        input[type="range"]::-moz-range-track {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #0066cc 0%, #0066cc var(--range-progress), #e5e7eb var(--range-progress), #e5e7eb 100%);
+            border-radius: 9999px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            cursor: pointer;
+            margin-top: -7px;
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-moz-range-thumb:active {
+            transform: scale(1.2);
+        }
+
         @media (max-width: 768px) {
             .ath-gallery-container {
                 flex-direction: column;
@@ -192,14 +249,14 @@
             }
             .ath-gallery-item {
                 width: 100%;
-                height: 55px; /* High-compression state for unselected categories on mobile */
+                height: 55px;
                 flex: none !important;
                 border-radius: 12px;
                 transition: height 0.5s cubic-bezier(0.25, 1, 0.5, 1);
             }
             .ath-gallery-item.active {
                 height: auto;
-                aspect-ratio: 4 / 5; /* Exact 4:5 True Proportion for Product Detail View on Mobile */
+                aspect-ratio: 4 / 5;
                 flex: none !important;
             }
             .ath-title-vertical {
@@ -245,31 +302,27 @@
 </head>
 <body class="font-sf-text selection:bg-apple-primary selection:text-white">
 
-    <!-- Global Nav (Dark, ultra-thin with mobile language switcher) -->
+    <!-- Global Nav (Minimal Apple look, no brand text beside white car logo) -->
     <nav class="bg-apple-surface-black text-white h-[44px] w-full flex items-center justify-between px-4 lg:px-24 text-[12px] tracking-[-0.12px] fixed top-0 z-50">
         
-        <!-- Mobile Navigation Brand, Translation & Toggle -->
+        <!-- Mobile Navigation Left side (Car Icon only, color white) -->
         <div class="md:hidden flex items-center justify-between w-full">
-            <div class="flex items-center gap-2 cursor-pointer" onclick="navigateToPage('home')">
-                <i class="fa-solid fa-car text-apple-primary-on-dark text-lg"></i>
-                <span class="font-semibold text-[13px] tracking-tight">TPZOOMCAR</span>
+            <div class="flex items-center cursor-pointer text-white" onclick="navigateToPage('home')">
+                <i class="fa-solid fa-car text-white text-lg"></i>
             </div>
             
-            <div class="flex items-center gap-1.5">
-                <!-- Mobile Language Switcher Icon Button -->
-                <button onclick="toggleLang()" class="text-white hover:text-apple-primary-on-dark flex items-center gap-1 text-[12px] font-semibold bg-apple-tile-1 px-3 py-1.5 rounded-full btn-active transition-colors mr-1">
-                    <i class="fa-solid fa-globe text-xs"></i>
-                    <span id="mobileNavLangText">TH</span>
-                </button>
-                <button onclick="toggleMobileMenu()" class="w-10 h-10 flex items-center justify-center text-white outline-none btn-active" aria-label="Toggle menu">
+            <!-- Mobile Right side (Unified Lang Switcher & hamburger) -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleLang()" id="mobileLangBtn" class="text-white hover:text-apple-primary-on-dark transition-colors font-semibold text-[13px]">TH</button>
+                <button onclick="toggleMobileMenu()" class="w-10 h-10 flex items-center justify-center text-white outline-none active:scale-95 transition-transform" aria-label="Toggle menu">
                     <i id="hamburgerIcon" class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Desktop Navigation Brand Icon -->
-        <div class="hidden md:flex items-center gap-6 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" onclick="navigateToPage('home')">
-            <i class="fa-solid fa-car text-lg"></i>
+        <!-- Desktop Navigation Brand Icon (Car Icon only, color white) -->
+        <div class="hidden md:flex items-center opacity-90 hover:opacity-100 transition-opacity cursor-pointer text-white" onclick="navigateToPage('home')">
+            <i class="fa-solid fa-car text-white text-lg"></i>
         </div>
 
         <div class="hidden md:flex items-center gap-8 opacity-80" id="global-nav-links">
@@ -280,6 +333,7 @@
             <a href="javascript:void(0)" onclick="navigateToPage('valuation')" class="hover:opacity-100 transition-opacity nav-tab-link text-white" data-page-target="valuation" data-i18n="nav_valuation">Valuation</a>
             <a href="javascript:void(0)" onclick="navigateToPage('contact')" class="hover:opacity-100 transition-opacity nav-tab-link text-white" data-page-target="contact" data-i18n="nav_contact">Contact</a>
         </div>
+        
         <div class="hidden md:flex items-center gap-6 opacity-80">
             <button onclick="toggleLang()" id="langBtn" class="hover:text-apple-primary-on-dark transition-colors font-semibold">TH</button>
             <i class="fa-solid fa-magnifying-glass hover:opacity-100 transition-opacity cursor-pointer" onclick="navigateToPage('products')"></i>
@@ -287,30 +341,40 @@
         </div>
     </nav>
 
-    <!-- Mobile Fullscreen Menu Drawer showing all pages clearly -->
-    <div id="mobileMenu" class="fixed inset-0 bg-apple-surface-black text-white z-45 pt-[60px] px-8 flex flex-col gap-6 transition-all duration-300 transform translate-x-full md:hidden">
-        <div class="flex flex-col gap-6 text-[24px] font-sf-display tracking-tight mt-10">
-            <a href="javascript:void(0)" onclick="navigateToMobilePage('home')" class="hover:text-apple-primary-on-dark border-b border-apple-tile-1 pb-3" data-i18n="nav_home">Home</a>
-            <a href="javascript:void(0)" onclick="navigateToMobilePage('products')" class="hover:text-apple-primary-on-dark border-b border-apple-tile-1 pb-3" data-i18n="nav_products">Products</a>
-            <a href="javascript:void(0)" onclick="handleMobileCompare()" class="hover:text-apple-primary-on-dark border-b border-apple-tile-1 pb-3" data-i18n="nav_compare_page">Compare</a>
-            <a href="javascript:void(0)" onclick="navigateToMobilePage('finance')" class="hover:text-apple-primary-on-dark border-b border-apple-tile-1 pb-3" data-i18n="nav_finance">Finance</a>
-            <a href="javascript:void(0)" onclick="navigateToMobilePage('valuation')" class="hover:text-apple-primary-on-dark border-b border-apple-tile-1 pb-3" data-i18n="nav_valuation">Valuation</a>
-            <a href="javascript:void(0)" onclick="navigateToMobilePage('contact')" class="hover:text-apple-primary-on-dark pb-3" data-i18n="nav_contact">Contact</a>
-        </div>
-        <div class="mt-auto mb-10 flex justify-between items-center pt-6 border-t border-apple-tile-1">
-            <button onclick="toggleLang(); toggleMobileMenu();" id="mobileLangBtn" class="bg-apple-tile-1 text-white py-2 px-6 rounded-full text-caption">EN / TH</button>
-            <div class="flex gap-4 text-lg text-apple-ink-muted-48">
-                <i class="fa-solid fa-magnifying-glass" onclick="navigateToMobilePage('products')"></i>
-                <i class="fa-solid fa-user"></i>
+    <!-- Mobile Fullscreen Menu Drawer (Re-designed to match screenshot exactly) -->
+    <div id="mobileMenu" class="fixed inset-0 bg-apple-surface-black text-white z-[100] px-6 py-6 flex flex-col justify-between transition-all duration-300 transform translate-x-full md:hidden">
+        
+        <!-- Top bar with brand header and close circular button -->
+        <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-2.5 text-white">
+                <i class="fa-solid fa-car text-sm"></i>
+                <span class="font-sf-display font-semibold text-[15px] tracking-wider uppercase">TPZOOMCAR</span>
             </div>
+            <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 text-white flex items-center justify-center transition-colors active:scale-95" aria-label="Close menu">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Menu item links with thin dividing lines matching the screenshot -->
+        <div class="flex flex-col mt-10 w-full mb-auto">
+            <a href="javascript:void(0)" onclick="navigateToMobilePage('home')" class="text-white text-[32px] font-sf-display font-medium py-3.5 border-b border-white/10 hover:text-apple-primary-on-dark transition-colors" data-i18n="nav_home">Home</a>
+            <a href="javascript:void(0)" onclick="navigateToMobilePage('products')" class="text-white text-[32px] font-sf-display font-medium py-3.5 border-b border-white/10 hover:text-apple-primary-on-dark transition-colors" data-i18n="nav_products">Products</a>
+            <a href="javascript:void(0)" onclick="navigateToMobilePage('finance')" class="text-white text-[32px] font-sf-display font-medium py-3.5 border-b border-white/10 hover:text-apple-primary-on-dark transition-colors" data-i18n="nav_finance">Finance</a>
+            <a href="javascript:void(0)" onclick="navigateToMobilePage('valuation')" class="text-white text-[32px] font-sf-display font-medium py-3.5 border-b border-white/10 hover:text-apple-primary-on-dark transition-colors" data-i18n="nav_valuation">Valuation</a>
+            <a href="javascript:void(0)" onclick="navigateToMobilePage('contact')" class="text-white text-[32px] font-sf-display font-medium py-3.5 border-b border-white/10 hover:text-apple-primary-on-dark transition-colors" data-i18n="nav_contact">Contact</a>
+        </div>
+
+        <!-- Bottom section with language capsule button on left and magnifier on right -->
+        <div class="mt-auto flex justify-between items-center pt-6">
+            <button onclick="toggleLang();" id="drawerLangBtn" class="bg-[#1c1c1e] hover:bg-[#2c2c2e] text-white px-5 py-2.5 rounded-full text-caption active:scale-95 transition-all font-semibold">TH / EN</button>
+            <i class="fa-solid fa-magnifying-glass text-lg text-white/70 hover:text-white cursor-pointer active:scale-95 transition-transform" onclick="navigateToMobilePage('products')"></i>
         </div>
     </div>
 
-    <!-- Sub Nav (Frosted Glass) -->
+    <!-- Sub Nav (Frosted Glass without PREMIUM text) -->
     <div class="glass-nav h-[52px] w-full flex items-center justify-between px-4 lg:px-24 fixed top-[44px] z-40 border-b border-apple-divider">
         <div class="text-tagline font-sf-display tracking-tight flex items-center gap-2">
             <span>TPZOOMCAR</span>
-            <span class="text-caption bg-apple-primary/10 text-apple-primary px-2.5 py-0.5 rounded-full font-normal">Premium</span>
         </div>
         <div class="flex items-center gap-4 text-caption">
             <span class="hidden md:inline text-apple-ink opacity-80 cursor-pointer" onclick="navigateToPage('home')" data-i18n="subnav_overview">Overview</span>
@@ -318,27 +382,134 @@
         </div>
     </div>
 
-    <!-- Simulated SPA Views Pinned Under Sticky Header -->
+    <!-- Simulated SPA Views -->
     <main class="pt-[96px] min-h-screen flex flex-col justify-between">
         
         <!-- ================= PAGE 1: HOME VIEW ================= -->
         <div id="view-home" class="page-view fade-in">
 
-            <!-- Hero Section -->
-            <section class="bg-apple-canvas pt-12 pb-8 flex flex-col items-center text-center overflow-hidden">
-                <h1 class="text-3xl md:text-[48px] font-sf-display text-apple-ink font-semibold tracking-tight leading-[1.1] mb-2" data-i18n="hero_title">TPZOOMCAR Pro.</h1>
-                <p class="text-base md:text-[20px] text-apple-ink-muted-80 max-w-[600px] mb-6 leading-relaxed" data-i18n="hero_sub">Titanium condition. Unbelievable price</p>
+            <!-- Hero Stack Banners with segmented gaps -->
+            <div class="flex flex-col gap-3 md:gap-6 bg-apple-parchment pb-3 md:pb-6">
                 
-                <div class="flex gap-3.5 mb-2">
-                    <button onclick="navigateToPage('products')" class="bg-apple-primary text-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus font-semibold" data-i18n="btn_view_inv">View Inventory</button>
-                    <button onclick="openWarrantyInfo()" class="bg-transparent text-apple-primary border border-apple-primary px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus hover:bg-apple-primary hover:bg-opacity-5 transition-colors">
-                        <span data-i18n="btn_learn_more">Learn more</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
-                    </button>
-                </div>
-            </section>
+                <!-- Banner 1: Sedan -->
+                <section class="relative bg-apple-canvas overflow-hidden w-full">
+                    <!-- Banner Image Container -->
+                    <div class="relative w-full aspect-[4/5] md:aspect-auto md:absolute md:inset-0 md:h-[600px] z-0 overflow-hidden">
+                        <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Banner%20Ads/Banner-1.jpg" 
+                             class="w-full h-full object-cover object-center" 
+                             alt="Premium Sedan Banner">
+                    </div>
+
+                    <!-- Content Block: Overlay on mobile (absolute bottom-0) & desktop (relative) -->
+                    <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-12 pt-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center text-center md:relative md:bg-none md:pt-[80px] md:pb-12 md:px-4 md:max-w-[1440px] md:mx-auto md:h-[600px] md:justify-start">
+                        <h1 class="text-3xl md:text-[56px] font-sf-display font-semibold tracking-tight leading-[1.1] mb-2 text-white" data-i18n="hero_title_sedan">Premium Sedan</h1>
+                        <p class="text-base md:text-[20px] max-w-[600px] mb-6 leading-relaxed text-white/90" data-i18n="hero_sub_sedan">Experience sleek efficiency and refined control.</p>
+                        
+                        <div class="flex gap-3.5 mb-2">
+                            <button onclick="exploreCategoryDirect('Sedan', event)" class="bg-apple-primary text-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus font-semibold" data-i18n="btn_view_inv">View Inventory</button>
+                            <button onclick="openWarrantyInfo()" class="bg-transparent text-white border border-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus hover:bg-white hover:bg-opacity-10 transition-colors">
+                                <span data-i18n="btn_learn_more">Learn more</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Banner 2: Hatchback -->
+                <section class="relative bg-apple-canvas overflow-hidden w-full">
+                    <!-- Banner Image Container -->
+                    <div class="relative w-full aspect-[4/5] md:aspect-auto md:absolute md:inset-0 md:h-[600px] z-0 overflow-hidden">
+                        <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Banner%20Ads/Banner-2.jpg" 
+                             class="w-full h-full object-cover object-center" 
+                             alt="Sport Hatchback Banner">
+                    </div>
+
+                    <!-- Content Block: Overlay on mobile (absolute bottom-0) & desktop (relative) -->
+                    <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-12 pt-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center text-center md:relative md:bg-none md:pt-[80px] md:pb-12 md:px-4 md:max-w-[1440px] md:mx-auto md:h-[600px] md:justify-start">
+                        <h1 class="text-3xl md:text-[56px] font-sf-display font-semibold tracking-tight leading-[1.1] mb-2 text-white" data-i18n="hero_title_hatchback">Sport Hatchback</h1>
+                        <p class="text-base md:text-[20px] max-w-[600px] mb-6 leading-relaxed text-white/90" data-i18n="hero_sub_hatchback">Compact agility tailored for dynamic city living.</p>
+                        
+                        <div class="flex gap-3.5 mb-2">
+                            <button onclick="exploreCategoryDirect('Hatchback', event)" class="bg-apple-primary text-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus font-semibold" data-i18n="btn_view_inv">View Inventory</button>
+                            <button onclick="openWarrantyInfo()" class="bg-transparent text-white border border-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus hover:bg-white hover:bg-opacity-10 transition-colors">
+                                <span data-i18n="btn_learn_more">Learn more</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Banner 3: SUV -->
+                <section class="relative bg-apple-canvas overflow-hidden w-full">
+                    <!-- Banner Image Container -->
+                    <div class="relative w-full aspect-[4/5] md:aspect-auto md:absolute md:inset-0 md:h-[600px] z-0 overflow-hidden">
+                        <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Banner%20Ads/Banner-3.jpg" 
+                             class="w-full h-full object-cover object-center" 
+                             alt="Family SUV Banner">
+                    </div>
+
+                    <!-- Content Block: Overlay on mobile (absolute bottom-0) & desktop (relative) -->
+                    <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-12 pt-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center text-center md:relative md:bg-none md:pt-[80px] md:pb-12 md:px-4 md:max-w-[1440px] md:mx-auto md:h-[600px] md:justify-start">
+                        <h1 class="text-3xl md:text-[56px] font-sf-display font-semibold tracking-tight leading-[1.1] mb-2 text-white" data-i18n="hero_title_suv">Family SUV & MPV</h1>
+                        <p class="text-base md:text-[20px] max-w-[600px] mb-6 leading-relaxed text-white/90" data-i18n="hero_sub_suv">Unmatched spaciousness for family road trips.</p>
+                        
+                        <div class="flex gap-3.5 mb-2">
+                            <button onclick="exploreCategoryDirect('SUV', event)" class="bg-apple-primary text-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus font-semibold" data-i18n="btn_view_inv">View Inventory</button>
+                            <button onclick="openWarrantyInfo()" class="bg-transparent text-white border border-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus hover:bg-white hover:bg-opacity-10 transition-colors">
+                                <span data-i18n="btn_learn_more">Learn more</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Banner 4: Van -->
+                <section class="relative bg-apple-canvas overflow-hidden w-full">
+                    <!-- Banner Image Container -->
+                    <div class="relative w-full aspect-[4/5] md:aspect-auto md:absolute md:inset-0 md:h-[600px] z-0 overflow-hidden">
+                        <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Banner%20Ads/Banner-4.jpg" 
+                             class="w-full h-full object-cover object-center" 
+                             alt="VIP Class Van Banner">
+                    </div>
+
+                    <!-- Content Block: Overlay on mobile (absolute bottom-0) & desktop (relative) -->
+                    <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-12 pt-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center text-center md:relative md:bg-none md:pt-[80px] md:pb-12 md:px-4 md:max-w-[1440px] md:mx-auto md:h-[600px] md:justify-start">
+                        <h1 class="text-3xl md:text-[56px] font-sf-display font-semibold tracking-tight leading-[1.1] mb-2 text-white" data-i18n="hero_title_van">VIP Class Van</h1>
+                        <p class="text-base md:text-[20px] max-w-[600px] mb-6 leading-relaxed text-white/90" data-i18n="hero_sub_van">First-class luxury, privacy and absolute comfort.</p>
+                        
+                        <div class="flex gap-3.5 mb-2">
+                            <button onclick="exploreCategoryDirect('Van', event)" class="bg-apple-primary text-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus font-semibold" data-i18n="btn_view_inv">View Inventory</button>
+                            <button onclick="openWarrantyInfo()" class="bg-transparent text-white border border-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus hover:bg-white hover:bg-opacity-10 transition-colors">
+                                <span data-i18n="btn_learn_more">Learn more</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Banner 5: Pickup -->
+                <section class="relative bg-apple-canvas overflow-hidden w-full">
+                    <!-- Banner Image Container -->
+                    <div class="relative w-full aspect-[4/5] md:aspect-auto md:absolute md:inset-0 md:h-[600px] z-0 overflow-hidden">
+                        <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Banner%20Ads/Banner-5.jpg" 
+                             class="w-full h-full object-cover object-center" 
+                             alt="Premium Pickup Banner">
+                    </div>
+
+                    <!-- Content Block: Overlay on mobile (absolute bottom-0) & desktop (relative) -->
+                    <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-12 pt-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center text-center md:relative md:bg-none md:pt-[80px] md:pb-12 md:px-4 md:max-w-[1440px] md:mx-auto md:h-[600px] md:justify-start">
+                        <h1 class="text-3xl md:text-[56px] font-sf-display font-semibold tracking-tight leading-[1.1] mb-2 text-white" data-i18n="hero_title_pickup">Premium Pickup</h1>
+                        <p class="text-base md:text-[20px] max-w-[600px] mb-6 leading-relaxed text-white/90" data-i18n="hero_sub_pickup">High-performance capability for any adventure.</p>
+                        
+                        <div class="flex gap-3.5 mb-2">
+                            <button onclick="exploreCategoryDirect('Pickup', event)" class="bg-apple-primary text-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus font-semibold" data-i18n="btn_view_inv">View Inventory</button>
+                            <button onclick="openWarrantyInfo()" class="bg-transparent text-white border border-white px-[20px] py-[9px] rounded-full text-caption btn-active btn-focus hover:bg-white hover:bg-opacity-10 transition-colors">
+                                <span data-i18n="btn_learn_more">Learn more</span> <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
 
             <!-- LATEST 5 PRODUCTS SLIDER SHOWCASE -->
-            <section class="bg-apple-canvas pb-16 pt-2 px-4 lg:px-24 overflow-hidden">
+            <section class="bg-apple-canvas pb-16 pt-16 md:pt-24 px-4 lg:px-24 overflow-hidden">
                 <div class="max-w-[1440px] mx-auto">
                     <div class="flex justify-between items-end mb-6">
                         <div>
@@ -355,23 +526,101 @@
                         </div>
                     </div>
 
-                    <!-- Side scroll list of latest 5 cars -->
-                    <div id="latestCarsSlider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-6 scroll-smooth">
-                        <!-- Car Cards injected here dynamically -->
+                    <div id="latestCarsSlider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-6 scroll-smooth"></div>
+                </div>
+            </section>
+
+            <!-- BRANDS SHOWCASE SLIDER -->
+            <section class="bg-apple-parchment py-16 px-4 lg:px-24 overflow-hidden border-t border-b border-apple-divider">
+                <div class="max-w-[1440px] mx-auto">
+                    <div class="mb-8 text-left">
+                        <span class="text-apple-primary font-semibold uppercase tracking-wider text-[11px] block mb-1" data-i18n="brands_tag">PREMIUM PARTNERS</span>
+                        <h2 class="text-display-md text-apple-ink font-sf-display tracking-tight leading-tight" data-i18n="brands_title">Explore by Brand</h2>
+                    </div>
+
+                    <div class="flex items-center gap-4 overflow-x-auto no-scrollbar py-2 scroll-smooth" id="brandsSlider">
+                        <!-- Brand 1: Toyota -->
+                        <div onclick="filterByBrandDirect('Toyota')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/toyota.png" alt="Toyota" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Toyota</span>
+                        </div>
+                        <!-- Brand 2: Honda -->
+                        <div onclick="filterByBrandDirect('Honda')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/honda.png" alt="Honda" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Honda</span>
+                        </div>
+                        <!-- Brand 3: Mazda -->
+                        <div onclick="filterByBrandDirect('Mazda')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/mazda.png" alt="Mazda" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Mazda</span>
+                        </div>
+                        <!-- Brand 4: Ford -->
+                        <div onclick="filterByBrandDirect('Ford')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/ford.png" alt="Ford" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Ford</span>
+                        </div>
+                        <!-- Brand 5: Hyundai -->
+                        <div onclick="filterByBrandDirect('Hyundai')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/hyundai.png" alt="Hyundai" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Hyundai</span>
+                        </div>
+                        <!-- Brand 6: Isuzu -->
+                        <div onclick="filterByBrandDirect('Isuzu')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/isuzu.png" alt="Isuzu" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Isuzu</span>
+                        </div>
+                        <!-- Brand 7: MG -->
+                        <div onclick="filterByBrandDirect('MG')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/mg.png" alt="MG" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">MG</span>
+                        </div>
+                        <!-- Brand 8: Mitsubishi -->
+                        <div onclick="filterByBrandDirect('Mitsubishi')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/mitsubishi.png" alt="Mitsubishi" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Mitsubishi</span>
+                        </div>
+                        <!-- Brand 9: Nissan -->
+                        <div onclick="filterByBrandDirect('Nissan')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/nissan.png" alt="Nissan" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Nissan</span>
+                        </div>
+                        <!-- Brand 10: Suzuki -->
+                        <div onclick="filterByBrandDirect('Suzuki')" class="snap-start shrink-0 w-[110px] sm:w-[130px] bg-apple-canvas rounded-[18px] border border-apple-hairline p-4 flex flex-col items-center justify-center hover:shadow-md transition-all cursor-pointer group active:scale-95">
+                            <div class="h-12 w-full flex items-center justify-center mb-2">
+                                <img src="https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/suzuki.png" alt="Suzuki" class="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300">
+                            </div>
+                            <span class="text-xs font-semibold text-apple-ink">Suzuki</span>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- LUXURY VEHICLE GALLERY (Atheros-style Flex-Grow Gallery with premium dynamic responsive banners) -->
+            <!-- LUXURY VEHICLE GALLERY (Atheros-style Flex-Grow Gallery) -->
             <section class="bg-apple-canvas pt-4 pb-12 px-4 lg:px-24">
                 <div class="max-w-[1440px] mx-auto">
-                    <!-- Gallery Header -->
                     <div class="flex justify-between items-end mb-8">
                         <div>
                             <span class="text-apple-primary font-semibold uppercase tracking-wider text-[11px] block mb-1" data-i18n="gallery_top_tag">CURATED COLLECTIONS</span>
                             <h2 class="text-display-md text-apple-ink font-sf-display tracking-tight leading-tight" data-i18n="gallery_top_title">Browse by Luxury Category</h2>
                         </div>
-                        <!-- Slider controls -->
                         <div class="flex gap-2">
                             <button onclick="navigateGallery(-1)" class="w-10 h-10 rounded-full border border-apple-hairline flex items-center justify-center text-apple-ink hover:bg-apple-parchment transition-colors btn-active" aria-label="Previous category">
                                 <i class="fa-solid fa-chevron-left text-sm"></i>
@@ -382,10 +631,7 @@
                         </div>
                     </div>
 
-                    <!-- Flex Expanding Gallery Container -->
                     <div class="ath-gallery-container" id="athFlexGallery"></div>
-
-                    <!-- Dots position indicator -->
                     <div class="flex justify-center gap-2 mt-4" id="athGalleryDots"></div>
                 </div>
             </section>
@@ -398,7 +644,6 @@
                             <span class="text-apple-primary font-semibold uppercase tracking-wider text-[11px] block mb-1" data-i18n="quick_services_tag">PREMIUM ECOSYSTEM</span>
                             <h2 class="text-display-md text-apple-ink font-sf-display tracking-tight leading-tight" data-i18n="quick_services_title">Explore Our Utilities</h2>
                         </div>
-                        <!-- Scroll controls -->
                         <div class="flex gap-2">
                             <button onclick="scrollEditorial(-1)" class="w-10 h-10 rounded-full border border-apple-hairline flex items-center justify-center text-apple-ink hover:bg-apple-canvas transition-colors btn-active" aria-label="Previous service">
                                 <i class="fa-solid fa-chevron-left text-sm"></i>
@@ -409,7 +654,6 @@
                         </div>
                     </div>
 
-                    <!-- Slide container -->
                     <div id="editorialScroll" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-6 scroll-smooth">
                         
                         <!-- CARD 1: Products Promotion -->
@@ -509,7 +753,7 @@
         <!-- ================= PAGE 3: FINANCE VIEW ================= -->
         <div id="view-finance" class="page-view fade-in hidden">
             <section id="finance" class="bg-apple-parchment py-[80px] px-4 lg:px-24">
-                <div class="max-w-[850px] mx-auto">
+                <div class="max-w-[950px] mx-auto">
                     <div class="text-center mb-12">
                         <h2 class="text-display-md font-sf-display text-apple-ink mb-3" data-i18n="fin_sec_title">Estimated Finance Calculator</h2>
                         <p class="text-body-apple text-apple-ink-muted-80 max-w-[550px] mx-auto" data-i18n="fin_sec_sub">Plan your purchase with our transparent financing tools. Adjust parameters to find a monthly payment that fits your lifestyle.</p>
@@ -534,17 +778,14 @@
                                 <i class="fa-solid fa-chevron-down text-apple-ink-muted-48 text-sm mr-2"></i>
                             </div>
 
-                            <!-- Floating Options overlay list of all cars -->
-                            <div id="customCarDropdownList" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-[18px] border border-apple-hairline shadow-2xl max-h-[350px] overflow-y-auto z-40 p-2 space-y-1">
-                                <!-- Generated list through JavaScript dynamically -->
-                            </div>
+                            <div id="customCarDropdownList" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-[18px] border border-apple-hairline shadow-2xl max-h-[350px] overflow-y-auto z-40 p-2 space-y-1"></div>
                         </div>
 
                         <!-- Bank Selection Section -->
                         <div class="mb-8">
                             <label class="block text-body-strong font-semibold text-apple-ink mb-3" data-i18n="select_bank_label">Select Partner Bank</label>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="bankPartnersGrid">
-                                <!-- Bank Option cards injected here with accurate interest rates -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="bankPartnersGrid">
+                                <!-- Bank Option cards injected here with accurate interest rates & SVGs -->
                             </div>
                         </div>
 
@@ -560,13 +801,13 @@
                             </div>
                         </div>
 
-                        <!-- Down Payment Slider -->
+                        <!-- Down Payment Slider (Now with dynamic blue colored progress fill) -->
                         <div class="mb-8">
                             <div class="flex justify-between items-end mb-3">
                                 <label class="text-body-strong font-semibold text-apple-ink" data-i18n="fin_sec_down">Down Payment</label>
                                 <span id="stdDownDisplay" class="text-lead font-sf-display text-apple-primary font-semibold">20%</span>
                             </div>
-                            <input type="range" id="stdFinanceDown" min="0" max="50" step="5" value="20" class="w-full accent-apple-primary h-2 bg-apple-divider rounded-lg appearance-none cursor-pointer" oninput="calcStdFinance()">
+                            <input type="range" id="stdFinanceDown" min="0" max="50" step="5" value="20" class="w-full accent-apple-primary h-[6px] bg-apple-divider rounded-lg appearance-none cursor-pointer" oninput="calcStdFinance()">
                             <div class="flex justify-between text-caption text-apple-ink-muted-48 mt-2">
                                 <span>0%</span>
                                 <span>50%</span>
@@ -592,38 +833,103 @@
                             <div class="text-display-md text-apple-ink font-sf-display font-bold" id="stdMonthlyPayment">฿0 /mo</div>
                         </div>
 
+                        <!-- Professionalized Credibility Disclosure Note -->
+                        <div class="mt-6 p-4 bg-apple-parchment rounded-xl border border-apple-hairline/80 flex gap-3 text-left">
+                            <i class="fa-solid fa-circle-info text-apple-primary text-base mt-0.5 shrink-0"></i>
+                            <p class="text-fine-print text-apple-ink-muted-80 leading-relaxed" data-i18n="doc_disclosure">
+                                Please note that the calculations shown are preliminary. The final decision and approval of the loan amount must be based on thorough review by the relevant bank or financial institution.
+                            </p>
+                        </div>
+
                         <div class="mt-8 flex justify-center">
-                            <button onclick="openBookingFromFinance()" class="bg-apple-ink text-white px-8 py-3.5 rounded-full text-caption font-semibold btn-active flex items-center gap-2 shadow-md">
-                                <i class="fa-solid fa-credit-card"></i> <span data-i18n="btn_book">Reserve &amp; Book Now (฿5,000)</span>
+                            <button onclick="openBookingFromFinance()" class="bg-apple-primary text-white hover:bg-apple-primary-focus px-8 py-3.5 rounded-full text-caption font-semibold btn-active flex items-center gap-2 shadow-md">
+                                <i class="fa-solid fa-credit-card"></i> <span data-i18n="btn_book">Reserve &amp; Book Now (฿1,000)</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Documents for Financing Dark Card -->
-                    <div class="bg-apple-surface-black text-white rounded-[24px] p-8 md:p-10 border border-apple-tile-1 text-left mt-10 shadow-xl">
-                        <span class="text-[10px] font-bold text-apple-ink-muted-48 tracking-widest uppercase block mb-3" id="docUpdateDate">UPDATE 13/7/2026</span>
-                        <p class="text-xs text-apple-hairline/80 mb-8 leading-relaxed" data-i18n="doc_disclosure">Please note that the calculations shown are preliminary. The final decision and approval of the loan amount must be based on thorough review by the relevant bank or financial institution.</p>
-                        
-                        <h3 class="text-tagline md:text-lead font-bold font-sf-display mb-6" data-i18n="doc_title">Documents for Financing</h3>
-                        
-                        <ul class="space-y-4 text-caption border-t border-apple-tile-1 pt-6">
-                            <li class="flex items-start gap-4 border-b border-apple-tile-1/40 pb-4">
-                                <span class="w-6 h-6 rounded-full bg-white text-apple-surface-black flex items-center justify-center font-bold shrink-0 text-xs">1</span>
-                                <span class="text-body-apple font-light text-apple-hairline" data-i18n="doc_item_1">Original ID card</span>
-                            </li>
-                            <li class="flex items-start gap-4 border-b border-apple-tile-1/40 pb-4">
-                                <span class="w-6 h-6 rounded-full bg-white text-apple-surface-black flex items-center justify-center font-bold shrink-0 text-xs">2</span>
-                                <span class="text-body-apple font-light text-apple-hairline" data-i18n="doc_item_2">Copy of household registration</span>
-                            </li>
-                            <li class="flex items-start gap-4 border-b border-apple-tile-1/40 pb-4">
-                                <span class="w-6 h-6 rounded-full bg-white text-apple-surface-black flex items-center justify-center font-bold shrink-0 text-xs">3</span>
-                                <span class="text-body-apple font-light text-apple-hairline" data-i18n="doc_item_3">Salary certificate or latest payslip.</span>
-                            </li>
-                            <li class="flex items-start gap-4 pb-2">
-                                <span class="w-6 h-6 rounded-full bg-white text-apple-surface-black flex items-center justify-center font-bold shrink-0 text-xs">4</span>
-                                <span class="text-body-apple font-light text-apple-hairline" data-i18n="doc_item_4">Bank passbook showing transactions for the past 6 months.</span>
-                            </li>
-                        </ul>
+                    <!-- Documents for Financing: Re-engineered to exactly match home page's premium "Explore Our Utilities" layout -->
+                    <div class="mt-16 text-left">
+                        <div class="flex justify-between items-end mb-8">
+                            <div>
+                                <span class="text-apple-primary font-semibold uppercase tracking-wider text-[11px] block mb-1" id="docUpdateDate">UPDATED TODAY</span>
+                                <h2 class="text-display-lg text-apple-ink font-sf-display tracking-tight leading-tight" data-i18n="doc_title">Documents for Financing</h2>
+                            </div>
+                            <!-- Scroll controls for Documents Carousel -->
+                            <div class="flex gap-2">
+                                <button onclick="scrollDocs(-1)" class="w-10 h-10 rounded-full border border-apple-hairline flex items-center justify-center text-apple-ink hover:bg-apple-canvas transition-colors btn-active" aria-label="Previous card">
+                                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                                </button>
+                                <button onclick="scrollDocs(1)" class="w-10 h-10 rounded-full border border-apple-hairline flex items-center justify-center text-apple-ink hover:bg-apple-canvas transition-colors btn-active" aria-label="Next card">
+                                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide list of document categories (Premium 450px High Cards with light and dark canvas) -->
+                        <div id="docsScroll" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-6 scroll-smooth">
+                            
+                            <!-- Slide 1: ID Card (Premium Light Canvas) -->
+                            <div class="snap-start shrink-0 w-[85vw] md:w-[450px] lg:w-[500px] bg-apple-canvas rounded-[24px] p-8 md:p-12 border border-apple-hairline flex flex-col justify-between h-[450px] relative overflow-hidden group">
+                                <div>
+                                    <span class="text-tagline text-apple-primary font-semibold block mb-2 uppercase tracking-wider text-xs" data-i18n="doc_tag_1">Verified Identity</span>
+                                    <h4 class="text-display-lg text-apple-ink font-sf-display tracking-tight leading-tight mb-4" data-i18n="doc_item_1">Original ID card</h4>
+                                    <p class="text-caption text-apple-ink-muted-80 max-w-[320px] mb-4">Must be active and not expired. Please ensure clear signature on duplicates if required.</p>
+                                </div>
+                                <i class="fa-solid fa-id-card absolute bottom-8 right-8 text-8xl text-apple-ink/5 group-hover:translate-y-[-10px] group-hover:rotate-6 transition-transform duration-500"></i>
+                                <div class="mt-auto z-10">
+                                    <span class="bg-apple-ink text-white px-6 py-2.5 rounded-full text-caption font-semibold btn-active inline-block">
+                                        Required
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2: Household Registration (Premium Charcoal Canvas) -->
+                            <div class="snap-start shrink-0 w-[85vw] md:w-[450px] lg:w-[500px] bg-apple-tile-1 text-white rounded-[24px] p-8 md:p-12 flex flex-col justify-between h-[450px] relative overflow-hidden group">
+                                <div>
+                                    <span class="text-tagline text-apple-primary-on-dark font-semibold block mb-2 uppercase tracking-wider text-xs" data-i18n="doc_tag_2">Address Page</span>
+                                    <h4 class="text-display-lg text-white font-sf-display tracking-tight leading-tight mb-4" data-i18n="doc_item_2">Copy of household registration</h4>
+                                    <p class="text-caption text-white/70 max-w-[320px] mb-4">Including your current active address page. Brings credibility to the screening cycle.</p>
+                                </div>
+                                <i class="fa-solid fa-house-user absolute bottom-8 right-8 text-8xl text-white/5 group-hover:translate-x-[-10px] group-hover:rotate-[-6deg] transition-transform duration-500"></i>
+                                <div class="mt-auto z-10">
+                                    <span class="bg-apple-primary text-white px-6 py-2.5 rounded-full text-caption font-semibold btn-active inline-block">
+                                        Required
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3: Salary Slip (Premium Light Canvas) -->
+                            <div class="snap-start shrink-0 w-[85vw] md:w-[450px] lg:w-[500px] bg-apple-canvas rounded-[24px] p-8 md:p-12 border border-apple-hairline flex flex-col justify-between h-[450px] relative overflow-hidden group">
+                                <div>
+                                    <span class="text-tagline text-apple-primary font-semibold block mb-2 uppercase tracking-wider text-xs" data-i18n="doc_tag_3">Stable Stream</span>
+                                    <h4 class="text-display-lg text-apple-ink font-sf-display tracking-tight leading-tight mb-4" data-i18n="doc_item_3">Salary certificate or latest payslip.</h4>
+                                    <p class="text-caption text-apple-ink-muted-80 max-w-[320px] mb-4">Issued within the last 3 months, highlighting stable income streams for quick bank screening.</p>
+                                </div>
+                                <i class="fa-solid fa-file-invoice-dollar absolute bottom-8 right-8 text-8xl text-apple-ink/5 group-hover:rotate-12 transition-transform duration-500"></i>
+                                <div class="mt-auto z-10">
+                                    <span class="bg-apple-ink text-white px-6 py-2.5 rounded-full text-caption font-semibold btn-active inline-block">
+                                        Required
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Slide 4: Statement Passbook (Premium Charcoal Canvas) -->
+                            <div class="snap-start shrink-0 w-[85vw] md:w-[450px] lg:w-[500px] bg-apple-tile-1 text-white rounded-[24px] p-8 md:p-12 flex flex-col justify-between h-[450px] relative overflow-hidden group">
+                                <div>
+                                    <span class="text-tagline text-apple-primary-on-dark font-semibold block mb-2 uppercase tracking-wider text-xs" data-i18n="doc_tag_4">6 Months Record</span>
+                                    <h4 class="text-display-lg text-white font-sf-display tracking-tight leading-tight mb-4" data-i18n="doc_item_4">Bank passbook (6 months)</h4>
+                                    <p class="text-caption text-white/70 max-w-[320px] mb-4">Historical bank transactions showing continuous records. Maximizes trust with credit boards.</p>
+                                </div>
+                                <i class="fa-solid fa-chart-line absolute bottom-8 right-8 text-8xl text-white/5 group-hover:translate-y-[-10px] group-hover:rotate-6 transition-transform duration-500"></i>
+                                <div class="mt-auto z-10">
+                                    <span class="bg-apple-primary text-white px-6 py-2.5 rounded-full text-caption font-semibold btn-active inline-block">
+                                        Required
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
 
                 </div>
@@ -750,7 +1056,6 @@
                                 </div>
                                 <p class="text-caption text-apple-ink-muted-80 mb-4" data-i18n="hq_address">999 Ratchadaphisek Rd, Din Daeng, Bangkok 10400, Thailand</p>
                                 
-                                <!-- Map Embed Wrapper -->
                                 <div class="w-full h-[200px] bg-apple-parchment rounded-[16px] border border-apple-hairline overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-500">
                                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.291350849303!2d100.5699413!3d13.7612711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29e8c46016147%3A0x6b485d4d39ba7b3d!2sRatchadaphisek%20Rd%2C%20Bangkok!5e0!3m2!1sen!2sth!4v1700000000000!5m2!1sen!2sth" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                                 </div>
@@ -805,7 +1110,6 @@
                     </button>
                 </div>
 
-                <!-- Floating 360 Interactivity Help Tip -->
                 <div id="tip360" class="absolute bottom-6 left-1/2 -translate-x-1/2 glass-chip text-[11px] font-semibold text-apple-ink px-4 py-2 rounded-full z-20 flex items-center gap-2 pointer-events-none transition-opacity duration-500 opacity-0">
                     <i class="fa-solid fa-hand-pointer animate-pulse"></i> <span data-i18n="hint_360">Drag to explore interior</span>
                 </div>
@@ -896,7 +1200,7 @@
 
                 <hr class="border-apple-divider mb-8">
 
-                <!-- Calculator inside modal -->
+                <!-- Calculator inside modal (With Blue track bar representation) -->
                 <h3 class="text-body-strong text-apple-ink mb-4" data-i18n="calc_title">Estimated Finance Calculator</h3>
                 
                 <div class="mb-4">
@@ -925,8 +1229,8 @@
                 </div>
 
                 <div class="mt-auto">
-                    <button onclick="openBookingForm()" class="w-full bg-apple-primary text-white py-[14px] rounded-full text-body-strong btn-active btn-focus mb-3 font-semibold shadow-md">
-                        <span data-i18n="btn_book">Reserve &amp; Book Now (฿5,000)</span>
+                    <button onclick="openBookingForm()" class="w-full bg-apple-primary hover:bg-apple-primary-focus text-white py-[14px] rounded-full text-body-strong btn-active btn-focus mb-3 font-semibold shadow-md">
+                        <span data-i18n="btn_book">Reserve &amp; Book Now (฿1,000)</span>
                     </button>
                     <p class="text-fine-print text-apple-ink-muted-48 text-center" data-i18n="book_desc">Fully refundable within 48 hours if you change your mind.</p>
                 </div>
@@ -1012,7 +1316,7 @@
         </div>
     </div>
 
-    <!-- Booking / Reservation Modal -->
+    <!-- Booking / Reservation Modal (Mมัดจำ 1,000 บาท) -->
     <div id="bookingModal" class="fixed inset-0 z-[120] hidden flex items-center justify-center p-4 sm:p-6 bg-apple-ink bg-opacity-60 backdrop-blur-md transition-opacity duration-300">
         <div class="bg-apple-canvas w-full max-w-[600px] max-h-[90vh] rounded-[18px] overflow-y-auto p-6 md:p-8 relative shadow-2xl">
             <button id="bookingCloseBtn" onclick="closeBookingForm()" class="absolute top-4 right-4 w-[40px] h-[40px] bg-apple-parchment rounded-full flex items-center justify-center text-apple-ink hover:bg-gray-200 transition-colors btn-active">
@@ -1023,7 +1327,7 @@
             <div id="bookingStep1">
                 <div class="text-center mb-6">
                     <h3 class="text-tagline font-sf-display text-apple-ink" data-i18n="booking_head">Reserve &amp; Hold Your Vehicle</h3>
-                    <p class="text-caption text-apple-ink-muted-48 mt-1" data-i18n="booking_sub">Enter details to hold this vehicle for 48 hours. Secure deposit of ฿5,000.</p>
+                    <p class="text-caption text-apple-ink-muted-48 mt-1" data-i18n="booking_sub">Enter details to hold this vehicle for 48 hours. Secure deposit of ฿1,000.</p>
                 </div>
 
                 <div class="bg-apple-parchment rounded-[11px] p-4 mb-6 flex items-center gap-4">
@@ -1087,7 +1391,7 @@
 
                     <div class="pt-4 flex flex-col items-center">
                         <button type="submit" class="w-full bg-apple-primary text-white py-[14px] rounded-full text-body-strong font-semibold shadow-md btn-active">
-                            <span data-i18n="btn_submit_booking">Secure Reservation (฿5,000)</span>
+                            <span data-i18n="btn_submit_booking">Secure Reservation (฿1,000)</span>
                         </button>
                         <p class="text-[11px] text-apple-ink-muted-48 mt-3 text-center" data-i18n="payment_secure_text">🔒 Secured SSL Encrypted. Holds vehicle immediately.</p>
                     </div>
@@ -1131,7 +1435,7 @@
                         </div>
                         <div class="flex justify-between border-t border-dashed border-apple-hairline pt-2 mt-2 font-sf-text">
                             <span class="font-semibold text-apple-ink" data-i18n="rec_amount">Reserved Deposit Price:</span>
-                            <span class="font-bold text-apple-primary text-body-strong">฿5,000.00</span>
+                            <span class="font-bold text-apple-primary text-body-strong">฿1,000.00</span>
                         </div>
                     </div>
                     <div class="mt-4 pt-4 border-t border-apple-hairline flex flex-col items-center">
@@ -1274,7 +1578,20 @@
                 nav_finance: "Finance", nav_valuation: "Valuation", nav_contact: "Contact",
                 nav_sedan: "Sedans", nav_suv: "SUVs", nav_ev: "Electric", nav_support: "Support",
                 subnav_overview: "Overview", subnav_compare: "Compare", btn_test_drive: "Book Test Drive",
-                hero_title: "TPZOOMCAR Pro.", hero_sub: "Titanium condition. Unbelievable price.",
+                hero_title: "Premium Sedan", hero_sub: "Experience sleek efficiency and refined control.",
+                // Category Banners EN
+                hero_title_sedan: "Premium Sedan",
+                hero_sub_sedan: "Experience sleek efficiency and refined control.",
+                hero_title_hatchback: "Sport Hatchback",
+                hero_sub_hatchback: "Compact agility tailored for dynamic city living.",
+                hero_title_suv: "Family SUV & MPV",
+                hero_sub_suv: "Unmatched spaciousness for family road trips.",
+                hero_title_van: "VIP Class Van",
+                hero_sub_van: "First-class luxury, privacy and absolute comfort.",
+                hero_title_pickup: "Premium Pickup",
+                hero_sub_pickup: "High-performance capability for any adventure.",
+                brands_tag: "PREMIUM PARTNERS",
+                brands_title: "Explore by Brand",
                 btn_view_inv: "View Inventory", btn_learn_more: "Learn more",
                 filter_title: "Find your next car.", filter_all: "All Models", filter_sedan: "Sedan", filter_suv: "SUV", filter_ev: "Electric",
                 filter_hatch: "Hatchback", filter_van: "Van", filter_pickup: "Pickup",
@@ -1290,7 +1607,7 @@
                 
                 btn_inspection: "View Full Inspection Report",
                 calc_title: "Estimated Finance Calculator", calc_down: "Down Payment", calc_term: "Term (Months)", calc_est: "Est. Monthly",
-                btn_book: "Reserve & Book Now (฿5,000)", book_desc: "Fully refundable within 48 hours if you change your mind.",
+                btn_book: "Reserve & Book Now (฿1,000)", book_desc: "Fully refundable within 48 hours if you change your mind.",
                 type_Sedan: "Sedan", type_SUV: "SUV", type_Electric: "Electric", type_Premium: "Premium",
                 type_Hatchback: "Hatchback", type_Van: "Van", type_Pickup: "Pickup",
                 no_results: "No models found matching your criteria.",
@@ -1325,14 +1642,14 @@
                 ins_chk_3_4: "Tread Depth Check (Premium Tier Brands Only)",
 
                 booking_head: "Reserve & Hold Your Vehicle",
-                booking_sub: "Enter details to hold this vehicle for 48 hours. Secure deposit of ฿5,000.",
+                booking_sub: "Enter details to hold this vehicle for 48 hours. Secure deposit of ฿1,000.",
                 form_lbl_name: "Customer Full Name",
                 form_lbl_phone: "Phone Number",
                 form_lbl_email: "Email Address",
                 form_lbl_date: "Preferred Showroom Visit Date",
                 form_lbl_time: "Visit Time Window",
                 form_lbl_payment: "Secure Holding Payment Method",
-                btn_submit_booking: "Secure Reservation (฿5,000)",
+                btn_submit_booking: "Secure Reservation (฿1,000)",
                 payment_secure_text: "🔒 Secured SSL Encrypted. Holds vehicle immediately.",
                 book_success_head: "Hold Placed Successfully!",
                 book_success_sub: "Your showroom holding slip is generated. Present this details during checkout.",
@@ -1414,17 +1731,34 @@
                 selected_car_price_title: "Selected Car Price",
                 doc_disclosure: "Please note that the calculations shown are preliminary. The final decision and approval of the loan amount must be based on thorough review by the relevant bank or financial institution.",
                 doc_title: "Documents for Financing",
-                doc_item_1: "Original ID card",
+                doc_item_1: "Original ID card (unexpired)",
                 doc_item_2: "Copy of household registration",
                 doc_item_3: "Salary certificate or latest payslip.",
-                doc_item_4: "Bank passbook showing transactions for the past 6 months."
+                doc_item_4: "Bank passbook showing transactions for the past 6 months.",
+                doc_tag_1: "Verified Identity",
+                doc_tag_2: "Address Page",
+                doc_tag_3: "Stable Stream",
+                doc_tag_4: "6 Months Record"
             },
             th: {
                 nav_home: "หน้าแรก", nav_products: "สินค้า", nav_compare_page: "เปรียบเทียบ", 
                 nav_finance: "สินเชื่อ", nav_valuation: "ประเมินราคา", nav_contact: "ติดต่อ",
                 nav_sedan: "รถเก๋ง", nav_suv: "รถครอบครัว", nav_ev: "รถไฟฟ้า", nav_support: "ติดต่อเรา",
                 subnav_overview: "ภาพรวม", subnav_compare: "เปรียบเทียบ", btn_test_drive: "นัดทดลองขับ",
-                hero_title: "TPZOOMCAR Pro.", hero_sub: "สภาพนางฟ้าคัดพิเศษ ในราคาที่คุณเอื้อมถึง",
+                hero_title: "รถเก๋งหรูพรีเมียม", hero_sub: "สัมผัสความคล่องตัวที่เรียบหรู พร้อมความประหยัดเหนือระดับ",
+                // Category Banners TH
+                hero_title_sedan: "รถเก๋งหรูพรีเมียม",
+                hero_sub_sedan: "สัมผัสความคล่องตัวที่เรียบหรู พร้อมความประหยัดเหนือระดับ",
+                hero_title_hatchback: "แฮทช์แบ็กสปอร์ต",
+                hero_sub_hatchback: "ความคล่องตัวสไตล์สปอร์ต ออกแบบมาเพื่อชีวิตเมืองที่คล่องแคล่ว",
+                hero_title_suv: "รถอเนกประสงค์หรู",
+                hero_sub_suv: "ห้องโดยสารกว้างขวาง เหมาะสำหรับทุกการเดินทางของครอบครัว",
+                hero_title_van: "รถตู้ระดับผู้บริหาร",
+                hero_sub_van: "ความหรูหราระดับเฟิร์สคลาส ความเป็นส่วนตัวและความสบายสูงสุด",
+                hero_title_pickup: "รถกระบะพันธุ์แกร่ง",
+                hero_sub_pickup: "สมรรถนะพลังงานสูง ทนทาน พร้อมลุยไปกับคุณทุกเส้นทาง",
+                brands_tag: "แบรนด์รถยนต์พันธมิตร",
+                brands_title: "เลือกชมรถยนต์ตามแบรนด์ชั้นนำ",
                 btn_view_inv: "ดูรถทั้งหมด", btn_learn_more: "ข้อมูลเพิ่มเติม",
                 filter_title: "ค้นหารถที่ใช่สำหรับคุณ", filter_all: "รถทั้งหมด", filter_sedan: "รถเก๋ง", filter_suv: "รถครอบครัว", filter_ev: "รถไฟฟ้า",
                 filter_hatch: "รถแฮทช์แบ็ก", filter_van: "รถตู้", filter_pickup: "รถกระบะ",
@@ -1440,7 +1774,7 @@
                 
                 btn_inspection: "ดูใบรายงานการตรวจสภาพรถ",
                 calc_title: "ประเมินค่างวดเบื้องต้น", calc_down: "เงินดาวน์", calc_term: "ระยะเวลา (งวด)", calc_est: "ยอดผ่อนต่อเดือน",
-                btn_book: "จองสิทธิ์และมัดจำออนไลน์ (฿5,000)", book_desc: "คืนเงินมัดจำเต็มจำนวน 100% ภายใน 48 ชั่วโมงหากเปลี่ยนใจ",
+                btn_book: "จองสิทธิ์และมัดจำออนไลน์ (฿1,000)", book_desc: "คืนเงินมัดจำเต็มจำนวน 100% ภายใน 48 ชั่วโมงหากเปลี่ยนใจ",
                 type_Sedan: "รถเก๋ง", type_SUV: "รถครอบครัว", type_Electric: "รถไฟฟ้า", type_Premium: "พรีเมียม",
                 type_Hatchback: "รถแฮทช์แบ็ก", type_Van: "รถตู้", type_Pickup: "รถกระบะ",
                 no_results: "ไม่พบรถยนต์ที่ตรงกับเงื่อนไขการค้นหา",
@@ -1475,14 +1809,14 @@
                 ins_chk_3_4: "ยางรถยนต์แบรนด์แท้ (ดอกยางเหลือไม่ต่ำกว่า 70%)",
 
                 booking_head: "จองสิทธิ์เพื่อล็อกรถยนต์ออนไลน์",
-                booking_sub: "กรอกข้อมูลของคุณเพื่อจองคิวและล็อกรถคันนี้ไว้ 48 ชั่วโมง ชำระเงินมัดจำชั่วคราวเพียง ฿5,000",
+                booking_sub: "กรอกข้อมูลของคุณเพื่อจองคิวและล็อกรถคันนี้ไว้ 48 ชั่วโมง ชำระเงินมัดจำชั่วคราวเพียง ฿1,000",
                 form_lbl_name: "ชื่อ - นามสกุล ของผู้จอง",
                 form_lbl_phone: "เบอร์โทรศัพท์ติดต่อ",
                 form_lbl_email: "อีเมลติดต่อ",
                 form_lbl_date: "วันที่ต้องการเข้ามาดูรถและทำเอกสาร",
                 form_lbl_time: "ช่วงเวลาที่ต้องการเข้าพบ",
                 form_lbl_payment: "เลือกวิธีการชำระเงินจองสิทธิ์อย่างปลอดภัย",
-                btn_submit_booking: "ยืนยันการชำระเงินจองและมัดจำ (฿5,000)",
+                btn_submit_booking: "ยืนยันการชำระเงินจองและมัดจำ (฿1,000)",
                 payment_secure_text: "🔒 การเชื่อมต่อปลอดภัย SSL ชำระเงินและล็อกรถทันที",
                 book_success_head: "จองสิทธิ์สำเร็จและดำเนินการล็อกรถเรียบร้อย!",
                 book_success_sub: "ระบบได้สร้างบัตรคิวจองแล้ว โปรดแสดงเอกสารนี้กับพนักงานเมื่อถึงสาขา",
@@ -1562,12 +1896,16 @@
 
                 select_bank_label: "เลือกธนาคารผู้จัดไฟแนนซ์",
                 selected_car_price_title: "ราคารถยนต์ที่เลือก",
-                doc_disclosure: "โปรดทราบว่าการคำนวณที่แสดงเป็นเพียงข้อมูลประเมินการเบื้องต้นเท่านั้น การพิจารณาอนุมัติวงเงินกู้ขั้นสุดท้ายและอัตราดอกเบี้ยที่แท้จริงจะขึ้นอยู่กับการพิจารณาและตรวจสอบประวัติเครดิตอย่างละเอียดของธนาคารหรือสถาบันการเงินที่เกี่ยวข้องโดยตรง",
+                doc_disclosure: "โปรดทราบว่าตัวเลขการคำนวณค่างวดที่ปรากฏเป็นการประเมินค่างวดในเบื้องต้นเท่านั้น การพิจารณาอนุมัติวงเงินสินเชื่อ อัตราดอกเบี้ย และเอกสารเงื่อนไขขั้นสุดท้าย จะขึ้นอยู่กับเกณฑ์การพิจารณาประวัติเครดิตบูโรและรายได้ของผู้ขอสินเชื่อโดยละเอียดของทางธนาคารหรือสถาบันการเงินที่เข้าร่วมโครงการโดยตรง",
                 doc_title: "เอกสารที่ต้องใช้ในการจัดไฟแนนซ์",
-                doc_item_1: "บัตรประชาชนตัวจริง (ต้องไม่หมดอายุ)",
-                doc_item_2: "สำเนาทะเบียนบ้านหน้าปัจจุบัน",
-                doc_item_3: "หนังสือรับรองเงินเดือน หรือสลิปเงินเดือนฉบับล่าสุด",
-                doc_item_4: "สมุดบัญชีเงินฝากแสดงรายการย้อนหลัง 6 เดือนล่าสุด (Statement)"
+                doc_item_1: "บัตรประชาชนตัวจริง (ยังไม่หมดอายุ)",
+                doc_item_2: "สำเนาทะเบียนบ้าน",
+                doc_item_3: "หนังสือรับรองเงินเดือน / สลิปเงินเดือนล่าสุด",
+                doc_item_4: "สมุดบัญชีเงินฝากย้อนหลัง 6 เดือน (Statement)",
+                doc_tag_1: "ยืนยันตัวตน",
+                doc_tag_2: "ที่อยู่ปัจจุบัน",
+                doc_tag_3: "รายได้มั่นคง",
+                doc_tag_4: "รายการเดินบัญชี 6 เดือน"
             }
         };
 
@@ -1714,12 +2052,44 @@
             }
         ];
 
-        // Major Partner Banks details
+        // Major Partner Banks details (Using premium remote logo assets instead of SVGs)
         const banksList = [
-            { id: 'scb', shortName: 'SCB', fullNameEN: 'Siam Commercial Bank', fullNameTH: 'ธนาคารไทยพาณิชย์', color: '#4e2a84', icon: 'fa-building-columns', rate: 2.79 },
-            { id: 'krungsri', shortName: 'Krungsri', fullNameEN: 'Krungsri Auto', fullNameTH: 'กรุงศรี ออโต้', color: '#fbc02d', icon: 'fa-car-side', rate: 2.59 },
-            { id: 'kbank', shortName: 'KBANK', fullNameEN: 'Kasikornbank', fullNameTH: 'ธนาคารกสิกรไทย', color: '#138f2d', icon: 'fa-wallet', rate: 2.69 },
-            { id: 'thanachart', shortName: 'ttb (Thanachart)', fullNameEN: 'ttb Thanachart', fullNameTH: 'ทีทีบี (ธนชาต)', color: '#0056b3', icon: 'fa-shield-halved', rate: 2.49 }
+            { 
+                id: 'scb', 
+                shortName: 'SCB', 
+                fullNameEN: 'Siam Commercial Bank', 
+                fullNameTH: 'ธนาคารไทยพาณิชย์', 
+                color: '#4e2a84', 
+                rate: 2.79,
+                logo: 'https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/SCB.png'
+            },
+            { 
+                id: 'bay', 
+                shortName: 'BAY', 
+                fullNameEN: 'Bank of Ayudhya (Krungsri)', 
+                fullNameTH: 'ธนาคารกรุงศรีอยุธยา (BAY)', 
+                color: '#fbc02d', 
+                rate: 2.59,
+                logo: 'https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/BAY.png'
+            },
+            { 
+                id: 'kbank', 
+                shortName: 'KBANK', 
+                fullNameEN: 'Kasikornbank', 
+                fullNameTH: 'ธนาคารกสิกรไทย', 
+                color: '#138f2d', 
+                rate: 2.69,
+                logo: 'https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/KBANK.png'
+            },
+            { 
+                id: 'ttb', 
+                shortName: 'ttb', 
+                fullNameEN: 'ttb Thanachart', 
+                fullNameTH: 'ทีทีบี (ธนชาต)', 
+                color: '#0056b3', 
+                rate: 2.49,
+                logo: 'https://diuqmgrafftughmanaid.supabase.co/storage/v1/object/public/Logo/TTB.png'
+            }
         ];
 
         // Curated Categories with Banner URLs
@@ -1766,7 +2136,7 @@
         let activeGalleryIndex = 0;
         let compareList = [];
 
-        let selectedBankId = 'krungsri';
+        let selectedBankId = 'bay';
         let selectedBankRate = 2.59;
 
         let scene360, camera360, renderer360, mesh360;
@@ -1787,12 +2157,10 @@
                 return;
             }
 
-            // Hide all views
             document.querySelectorAll('.page-view').forEach(view => {
                 view.classList.add('hidden');
             });
             
-            // Show targeted view
             const activeView = document.getElementById(`view-${pageId}`);
             if (activeView) {
                 activeView.classList.remove('hidden');
@@ -1801,7 +2169,6 @@
                 activeView.classList.add('fade-in');
             }
 
-            // Sync Desktop Nav Links Highlights
             document.querySelectorAll('.nav-tab-link').forEach(link => {
                 if (link.getAttribute('data-page-target') === pageId) {
                     link.classList.add('text-apple-primary', 'font-semibold');
@@ -1812,7 +2179,6 @@
                 }
             });
 
-            // Trigger specific page actions
             if (pageId === 'finance') {
                 initPremiumCustomSelector();
             }
@@ -1820,7 +2186,19 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Mobile Toggle Actions
+        function filterByBrandDirect(brandName) {
+            navigateToPage('products');
+            const searchField = document.getElementById('searchInput');
+            if (searchField) {
+                searchField.value = brandName;
+                filterCars();
+            }
+            const filterSec = document.getElementById('inventory');
+            if (filterSec) {
+                filterSec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             const icon = document.getElementById('hamburgerIcon');
@@ -1840,19 +2218,17 @@
             navigateToPage(pageId);
         }
 
-        function handleMobileCompare() {
-            toggleMobileMenu();
-            handleNavCompare();
-        }
-
-        // Toggle Language Translation Core Engine
         function toggleLang() {
             currentLang = currentLang === 'en' ? 'th' : 'en';
-            document.getElementById('langBtn').innerText = currentLang === 'en' ? 'TH' : 'EN';
-            document.getElementById('mobileNavLangText').innerText = currentLang === 'en' ? 'TH' : 'EN';
             
-            const mBtn = document.getElementById('mobileLangBtn');
-            if (mBtn) mBtn.innerText = currentLang === 'en' ? 'EN / TH' : 'EN / TH';
+            const textToSet = currentLang === 'en' ? 'TH' : 'EN';
+            document.getElementById('langBtn').innerText = textToSet;
+            if (document.getElementById('mobileLangBtn')) {
+                document.getElementById('mobileLangBtn').innerText = textToSet;
+            }
+            if (document.getElementById('drawerLangBtn')) {
+                document.getElementById('drawerLangBtn').innerText = currentLang === 'en' ? 'TH / EN' : 'EN / TH';
+            }
 
             applyTranslations();
             renderGrid(getFilteredCars());
@@ -1929,10 +2305,10 @@
 
                 card.innerHTML = `
                     <div class="w-full aspect-[4/3] rounded-[8px] overflow-hidden mb-6 bg-apple-parchment flex items-center justify-center relative">
-                        <button onclick="event.stopPropagation(); toggleCompare(${car.id})" class="absolute top-3 left-3 ${compareBtnClass} backdrop-blur-md p-2 rounded-full w-8 h-8 flex items-center justify-center transition-colors shadow-sm z-10 animate-none" title="${dict.btn_compare || 'Compare'}">
+                        <button onclick="event.stopPropagation(); toggleCompare(${car.id})" class="absolute top-3 left-3 ${compareBtnClass} backdrop-blur-md p-2 rounded-full w-8 h-8 flex items-center justify-center transition-colors shadow-sm z-10" title="${dict.btn_compare || 'Compare'}">
                             <i class="fa-solid fa-code-compare text-[10px]"></i>
                         </button>
-                        <img src="${coverImage}" alt="${car.model}" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500 animate-none drop-shadow-product" loading="lazy" onerror="this.src='${PREMIUM_FALLBACK_IMAGE}'">
+                        <img src="${coverImage}" alt="${car.model}" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500 drop-shadow-product" loading="lazy" onerror="this.src='${PREMIUM_FALLBACK_IMAGE}'">
                         ${car.images.length > 1 ? `<div class="absolute bottom-2 right-2 bg-black/50 text-white text-[10px] px-2 py-1 rounded-full backdrop-blur-md font-sf-text"><i class="fa-regular fa-images mr-1"></i>${car.images.length}</div>` : ''}
                     </div>
                     <div class="text-caption font-semibold text-apple-primary mb-1 uppercase tracking-wider">${car.year}</div>
@@ -2003,6 +2379,14 @@
 
         function scrollEditorial(direction) {
             const container = document.getElementById('editorialScroll');
+            if (container) {
+                const scrollAmount = container.clientWidth * 0.8 * direction;
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        function scrollDocs(direction) {
+            const container = document.getElementById('docsScroll');
             if (container) {
                 const scrollAmount = container.clientWidth * 0.8 * direction;
                 container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
@@ -2155,7 +2539,6 @@
             const cx = w / 2;
             const cy = h / 2 - 40;
             
-            // Windshield Outline
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -2181,7 +2564,6 @@
                 ctx.fillRect(sx, sy, 1.5, 1.5);
             }
             
-            // Dashboard
             ctx.fillStyle = '#16181f';
             ctx.fillRect(cx - 520, cy + 100, 1040, 130);
             
@@ -2195,7 +2577,6 @@
             ctx.stroke();
             ctx.shadowBlur = 0;
             
-            // Right Hand Drive Steering Wheel
             const swx = cx + 210;
             const swy = cy + 145;
             
@@ -2230,7 +2611,6 @@
             ctx.moveTo(swx, swy); ctx.lineTo(swx, swy + 58);
             ctx.stroke();
             
-            // Center Screen Console
             ctx.fillStyle = '#06070a';
             ctx.fillRect(cx - 65, cy + 65, 130, 65);
             ctx.strokeStyle = '#323642';
@@ -2254,7 +2634,6 @@
             ctx.fillStyle = ambientColor;
             ctx.fillText("MAP", cx + 24, cy + 81);
             
-            // Seats Outline
             ctx.fillStyle = '#1b1d24';
             ctx.beginPath();
             ctx.moveTo(cx - 310, cy + 150);
@@ -2275,7 +2654,6 @@
             ctx.fill();
             ctx.stroke();
             
-            // Rear view
             ctx.fillStyle = '#0f1014';
             ctx.fillRect(0, cy + 90, 210, 180);
             ctx.fillRect(w - 210, cy + 90, 210, 180);
@@ -2283,7 +2661,6 @@
             ctx.strokeRect(0, cy + 90, 210, 180);
             ctx.strokeRect(w - 210, cy + 90, 210, 180);
             
-            // Sunroof
             ctx.fillStyle = '#050608';
             ctx.fillRect(cx - 180, 20, 360, 90);
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
@@ -2340,7 +2717,9 @@
                 stop360InteriorViewer();
             }
         }
+    </script>
 
+    <script>
         function start360InteriorViewer() {
             if (!currentSelectedCar) return;
             
@@ -2575,7 +2954,11 @@
         }
 
         function calculateLoan() {
-            const downPct = document.getElementById('downPayment').value;
+            const slider = document.getElementById('downPayment');
+            const downPct = slider.value;
+            
+            // Apply blue colored track behind the slider thumb
+            slider.style.setProperty('--range-progress', `${downPct * 2}%`);
             document.getElementById('downValDisplay').innerText = `${downPct}%`;
             
             const downAmount = selectedCarPrice * (downPct / 100);
@@ -2664,7 +3047,7 @@
                 payBox.innerHTML = `
                     <div class="flex flex-col items-center text-center animate-none">
                         <div class="bg-white p-3 rounded-xl border border-apple-hairline inline-block mb-3">
-                            <img src="https://placehold.co/180x180/ffffff/000000?text=PROMPTPAY+QR+฿5,000" alt="Promptpay QR" class="w-36 h-36">
+                            <img src="https://placehold.co/180x180/ffffff/000000?text=PROMPTPAY+QR+฿1,000" alt="Promptpay QR" class="w-36 h-36">
                         </div>
                         <div class="text-[11px] text-green-700 font-bold mb-1"><i class="fa-solid fa-circle-check"></i> TPZOOMCAR Official promptpay verified</div>
                         <div class="text-[11px] text-apple-ink-muted-80">Reference Code: TPZ-${Math.floor(100000 + Math.random() * 900000)}</div>
@@ -2872,7 +3255,9 @@
                 navigateToPage('products');
             }
         }
+    </script>
 
+    <script>
         function initPremiumCustomSelector() {
             if (!currentSelectedCar) {
                 currentSelectedCar = cars[0];
@@ -2945,14 +3330,14 @@
             banksList.forEach(bank => {
                 const isSelected = bank.id === selectedBankId;
                 const card = document.createElement('div');
-                card.className = `p-4 rounded-[16px] border cursor-pointer text-center transition-all flex flex-col items-center justify-between min-h-[120px] btn-active ${isSelected ? 'border-apple-primary bg-apple-primary/5 shadow-sm' : 'border-apple-hairline bg-white hover:bg-apple-surface-pearl'}`;
+                card.className = `p-4 rounded-[16px] border cursor-pointer text-center transition-all flex flex-col items-center justify-between min-h-[130px] btn-active ${isSelected ? 'border-apple-primary bg-apple-primary/5 shadow-sm' : 'border-apple-hairline bg-white hover:bg-apple-surface-pearl'}`;
                 card.onclick = () => selectPartnerBank(bank.id);
 
                 const displayName = currentLang === 'en' ? bank.shortName : bank.fullNameTH.split(' ')[0];
 
                 card.innerHTML = `
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white mb-2" style="background-color: ${bank.color}">
-                        <i class="fa-solid ${bank.icon} text-sm"></i>
+                    <div class="mb-2 h-10 flex items-center justify-center">
+                        <img src="${bank.logo}" alt="${displayName}" class="h-10 w-auto object-contain">
                     </div>
                     <div class="text-caption font-semibold text-apple-ink truncate w-full">${displayName}</div>
                     <div class="text-[12px] font-bold text-green-700 mt-1">${bank.rate.toFixed(2)}% Flat</div>
@@ -2999,7 +3384,11 @@
         }
 
         function calcStdFinance() {
-            const downPct = document.getElementById('stdFinanceDown').value;
+            const slider = document.getElementById('stdFinanceDown');
+            const downPct = slider.value;
+            
+            // Adjust slider progress styling dynamically (Actions Blue fill)
+            slider.style.setProperty('--range-progress', `${downPct * 2}%`);
             document.getElementById('stdDownDisplay').innerText = `${downPct}%`;
             
             const downAmount = selectedCarPrice * (downPct / 100);
@@ -3014,10 +3403,11 @@
             const suffix = currentLang === 'en' ? '/mo' : '/เดือน';
             document.getElementById('stdMonthlyPayment').innerText = `฿${formatter.format(Math.round(monthlyPayment))} ${suffix}`;
         }
+    </script>
 
+    <script>
         // Initialize Web Application on Window Load
         window.onload = function () {
-            // Assign global references dynamically on load
             modal = document.getElementById('carModal');
             insModal = document.getElementById('inspectionModal');
             bookModal = document.getElementById('bookingModal');
