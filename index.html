@@ -614,7 +614,7 @@
             </section>
 
             <!-- LUXURY VEHICLE GALLERY (Atheros-style Flex-Grow Gallery) -->
-            <section class="bg-apple-canvas pt-4 pb-12 px-4 lg:px-24">
+            <section class="hidden md:block bg-apple-canvas pt-4 pb-12 px-4 lg:px-24">
                 <div class="max-w-[1440px] mx-auto">
                     <div class="flex justify-between items-end mb-8">
                         <div>
@@ -633,6 +633,15 @@
 
                     <div class="ath-gallery-container" id="athFlexGallery"></div>
                     <div class="flex justify-center gap-2 mt-4" id="athGalleryDots"></div>
+                </div>
+            </section>
+
+            <!-- MOBILE ONLY: Upgrade your drive / Trade-in Banner (Replacing Category Gallery on Mobile) -->
+            <section class="block md:hidden bg-apple-surface-black py-20 px-6 text-center text-white">
+                <div class="max-w-[400px] mx-auto flex flex-col items-center">
+                    <h2 class="text-[30px] font-sf-display font-semibold tracking-tight leading-[1.15] mb-4 text-white" data-i18n="tradein_title">Upgrade your drive. Trade-in your car.</h2>
+                    <p class="text-caption text-apple-ink-muted-48 max-w-[340px] mb-8 leading-relaxed" data-i18n="tradein_sub">Get an instant estimated value for your current vehicle and apply it directly to your new TPZOOMCAR purchase seamlessly.</p>
+                    <button onclick="openTradeInModal()" class="bg-white text-apple-ink px-7 py-3 rounded-full text-caption font-semibold btn-active btn-focus transition-all" data-i18n="btn_get_estimate">Get Trade-in Estimate</button>
                 </div>
             </section>
 
